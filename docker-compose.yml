@@ -8,9 +8,14 @@ services:
       - "80:80"
     volumes:
       - ./htdocs:/var/www/html
+      - ./apache/vhosts:/etc/apache2/sites-available
     depends_on:
       - mysql
     restart: unless-stopped
+    command: >
+      bash -c "a2enmod rewrite &&
+               a2ensite myshop.local.conf &&
+               apache2-foreground"
 
   mysql:
     image: mysql:8.0
