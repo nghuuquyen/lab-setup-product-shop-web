@@ -95,7 +95,7 @@ const sampleProducts = [
     price: 24.99,
     category: 'Accessories',
     stock: 120,
-    image_url: 'https://images.unsplash.com/photo-1617886322217-58d3a3a6d8de?w=400'
+    image_url: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=300&fit=crop'
   },
   {
     name: 'Wireless Charger',
@@ -103,7 +103,7 @@ const sampleProducts = [
     price: 29.99,
     category: 'Accessories',
     stock: 110,
-    image_url: 'https://images.unsplash.com/photo-1591290619762-c588fc821815?w=400'
+    image_url: 'https://images.unsplash.com/photo-1591290619762-c588fc821815?w=400&h=300&fit=crop'
   },
   {
     name: 'Cable Organizer',
@@ -119,7 +119,7 @@ const sampleProducts = [
     price: 24.99,
     category: 'Gaming',
     stock: 95,
-    image_url: 'https://images.unsplash.com/photo-1614206363986-c23a17ed0a90?w=400'
+    image_url: 'https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=400&h=300&fit=crop'
   }
 ];
 
@@ -133,18 +133,11 @@ async function seedProducts() {
     
     connection = await pool.getConnection();
     
-    // Clear existing products (optional - uncomment if you want to reset)
-    // await connection.query('TRUNCATE TABLE products');
-    // console.log('Cleared existing products');
-    
-    // Check if products already exist
-    const [existingProducts] = await connection.query('SELECT COUNT(*) as count FROM products');
-    if (existingProducts[0].count > 0) {
-      console.log(`Database already has ${existingProducts[0].count} products.`);
-      console.log('Skipping seeding. Delete products first if you want to reseed.');
-      connection.release();
-      process.exit(0);
-    }
+    // Clear existing products before seeding
+    await connection.query('DELETE FROM products');
+    await connection.query('ALTER TABLE products AUTO_INCREMENT = 1');
+    console.log('✓ Cleared existing products');
+    console.log('');
     
     // Insert sample products
     let insertedCount = 0;
